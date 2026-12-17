@@ -1,0 +1,32 @@
+# Render blueprint (native Node runtime, no Docker).
+# Set the secret env vars (IG_ACCESS_TOKEN, TWITCH_*, TRIGGER_SECRET, PUBLIC_BASE_URL)
+# in the Render dashboard after the service is created.
+services:
+  - type: web
+    name: creatortrigger
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node index.js
+    healthCheckPath: /
+    envVars:
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: IG_USER_ID
+        value: "17841466054451614"
+      - key: IG_ACCESS_TOKEN
+        sync: false
+      - key: IG_GRAPH_VERSION
+        value: v21.0
+      - key: TRIGGER_SECRET
+        sync: false
+      - key: TWITCH_CLIENT_ID
+        sync: false
+      - key: TWITCH_CLIENT_SECRET
+        sync: false
+      - key: TWITCH_EVENTSUB_SECRET
+        sync: false
+      - key: YOUTUBE_HUB
+        value: https://pubsubhubbub.appspot.com/subscribe
+      - key: YOUTUBE_VERIFY_TOKEN
+        sync: false

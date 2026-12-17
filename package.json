@@ -1,0 +1,21 @@
+{
+  "name": "creatortrigger-server",
+  "version": "0.1.0",
+  "description": "CreatorTrigger: detecta directos de Twitch y vídeos de YouTube y publica una historia en Instagram",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "@fontsource/archivo": "^5.3.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jimp": "2.3.1",
+    "satori": "^0.64.3"
+  }
+}
